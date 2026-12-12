@@ -11,6 +11,14 @@ const staticFiles = new Map([
     ['/style.css', ['style.css', 'text/css; charset=utf-8']]
 ]);
 for (const asset of [
+    'css/base.css',
+    'css/layout.css',
+    'css/components.css',
+    'css/board.css',
+    'css/library.css',
+    'css/dialogs.css',
+    'css/toolbar.css',
+    'css/responsive.css',
     'js/config.js',
     'js/core/validation.js',
     'js/core/defaults.js',

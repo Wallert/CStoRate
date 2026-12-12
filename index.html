@@ -121,7 +121,7 @@
                                 </button>
                                 <button class="btn btn-outline btn-relative" id="btn-import-trigger">
                                     <i data-lucide="upload"></i> Load JSON
-                                    <input type="file" id="file-import" accept=".json,application/json" style="display:none;">
+                                    <input type="file" id="file-import" accept=".json,application/json" hidden>
                                 </button>
                                 <button class="btn btn-glow-pink" id="btn-export-png">
                                     <i data-lucide="image"></i> Export PNG
@@ -130,10 +130,10 @@
                                     <i data-lucide="download"></i> Save JSON
                                 </button>
                             </div>
-                            <button class="btn btn-glow-purple btn-block" id="btn-share-current" style="margin-bottom: 8px;">
+                            <button class="btn btn-glow-purple btn-block" id="btn-share-current">
                                 <i data-lucide="share-2"></i> Share Link
                             </button>
-                            <div class="reset-actions-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <div class="reset-actions-grid">
                                 <button class="btn btn-warning" id="btn-reset" title="Move games from tiers to pool">
                                     <i data-lucide="rotate-ccw"></i> Clear Tiers
                                 </button>
@@ -300,25 +300,25 @@
                 <div class="input-group">
                     <label>Tier Background Color</label>
                     <div class="color-picker-grid">
-                        <button class="color-preset active" style="background-color: #ff79c6;" data-color="#ff79c6" aria-label="Preset color pink"></button>
-                        <button class="color-preset" style="background-color: #ffb86c;" data-color="#ffb86c" aria-label="Preset color orange"></button>
-                        <button class="color-preset" style="background-color: #f1fa8c;" data-color="#f1fa8c" aria-label="Preset color yellow"></button>
-                        <button class="color-preset" style="background-color: #50fa7b;" data-color="#50fa7b" aria-label="Preset color green"></button>
-                        <button class="color-preset" style="background-color: #8be9fd;" data-color="#8be9fd" aria-label="Preset color cyan"></button>
-                        <button class="color-preset" style="background-color: #bd93f9;" data-color="#bd93f9" aria-label="Preset color purple"></button>
-                        <button class="color-preset" style="background-color: #ff5555;" data-color="#ff5555" aria-label="Preset color red"></button>
-                        <button class="color-preset" style="background-color: #6272a4;" data-color="#6272a4" aria-label="Preset color blue gray"></button>
-                        <button class="color-preset" style="background-color: #38ef7d;" data-color="#38ef7d" aria-label="Preset color bright green"></button>
-                        <button class="color-preset" style="background-color: #11998e;" data-color="#11998e" aria-label="Preset color teal"></button>
-                        <button class="color-preset" style="background-color: #f39c12;" data-color="#f39c12" aria-label="Preset color amber"></button>
-                        <button class="color-preset" style="background-color: #e74c3c;" data-color="#e74c3c" aria-label="Preset color dark red"></button>
+                        <button class="color-preset active" data-color="#ff79c6" aria-label="Preset color pink"></button>
+                        <button class="color-preset" data-color="#ffb86c" aria-label="Preset color orange"></button>
+                        <button class="color-preset" data-color="#f1fa8c" aria-label="Preset color yellow"></button>
+                        <button class="color-preset" data-color="#50fa7b" aria-label="Preset color green"></button>
+                        <button class="color-preset" data-color="#8be9fd" aria-label="Preset color cyan"></button>
+                        <button class="color-preset" data-color="#bd93f9" aria-label="Preset color purple"></button>
+                        <button class="color-preset" data-color="#ff5555" aria-label="Preset color red"></button>
+                        <button class="color-preset" data-color="#6272a4" aria-label="Preset color blue gray"></button>
+                        <button class="color-preset" data-color="#38ef7d" aria-label="Preset color bright green"></button>
+                        <button class="color-preset" data-color="#11998e" aria-label="Preset color teal"></button>
+                        <button class="color-preset" data-color="#f39c12" aria-label="Preset color amber"></button>
+                        <button class="color-preset" data-color="#e74c3c" aria-label="Preset color dark red"></button>
                     </div>
                     <div class="custom-color-row">
                         <label for="edit-tier-color-custom">Custom Color:</label>
                         <input type="color" id="edit-tier-color-custom" value="#ff79c6">
                     </div>
                 </div>
-                <div class="flex-input-row" style="margin-top: 1.5rem;">
+                <div class="flex-input-row">
                     <button class="btn btn-outline" id="btn-cancel-tier-edit">Cancel</button>
                     <button class="btn btn-primary" id="btn-save-tier-settings">Save Settings</button>
                 </div>

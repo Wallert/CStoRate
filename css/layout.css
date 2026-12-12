@@ -1,0 +1,154 @@
+/* App Container Layout */
+.app-container {
+    width: 80%;
+    max-width: 2050px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Navigation Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+}
+
+.logo-text h1 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.logo-text .subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+/* Neon Text Accents */
+.neon-title {
+    text-shadow: 0 0 10px rgba(255, 121, 198, 0.4), 0 0 20px rgba(255, 121, 198, 0.2);
+    color: #fff;
+}
+
+.neon-text-pink {
+    color: var(--neon-pink);
+    filter: drop-shadow(0 0 5px rgba(255, 121, 198, 0.5));
+}
+
+.highlight-brand {
+    color: var(--neon-pink);
+    text-shadow: 0 0 12px rgba(255, 121, 198, 0.6), 0 0 25px rgba(255, 121, 198, 0.3);
+}
+
+.brand-to-rate {
+    color: var(--text-primary);
+    font-weight: 500;
+    text-transform: lowercase;
+    opacity: 0.9;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+    display: flex;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 4px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    gap: 4px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-speed) ease;
+}
+
+.nav-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-btn.active {
+    color: var(--text-primary);
+    background: var(--neon-purple);
+    box-shadow: 0 0 15px rgba(189, 147, 249, 0.4);
+}
+
+.nav-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.library-badge {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+/* Main Content Views */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   BUILDER TAB - GRID SYSTEM & PANELS
+   ========================================================================== */
+
+.builder-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.builder-layout > *,
+.sidebar,
+.workspace,
+.panel-section,
+.toolbar-section,
+.tier-row-content,
+.flex-input-row input {
+    min-width: 0;
+}

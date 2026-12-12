@@ -1,0 +1,134 @@
+/* Style system for CantStop to rate */
+
+:root {
+    --bg-dark: #05060b;
+    --bg-card: rgba(8, 10, 20, 0.55);
+    --border-color: rgba(0, 242, 254, 0.12);
+    --border-hover: rgba(0, 242, 254, 0.25);
+
+    --text-primary: #f5f6fa;
+    --text-secondary: #a9adc1;
+    --text-muted: #9aa3bd;
+
+    /* Cyber Neon Glowing Colors */
+    --neon-pink: #ff007f;     /* Laser Magenta */
+    --neon-cyan: #00f2fe;     /* Digital Cyan */
+    --neon-blue: #00f3ff;     /* Neon Blue */
+    --neon-purple: #9d4edd;   /* Synth Violet */
+    --neon-green: #39ff14;    /* Cyber lime / toxic green */
+    --neon-yellow: #ffe600;   /* Warning yellow */
+    --neon-orange: #ff5e00;   /* Plasma orange */
+    --neon-red: #ff2a2a;      /* Red alert */
+
+    /* Tier Color Design Tokens */
+    --tier-s: #ff79c6;
+    --tier-a: #ffb86c;
+    --tier-b: #f1fa8c;
+    --tier-c: #50fa7b;
+    --tier-d: #8be9fd;
+
+    /* Spacing Design Tokens */
+    --space-xs: 0.25rem;  /* 4px */
+    --space-sm: 0.5rem;   /* 8px */
+    --space-md: 1rem;     /* 16px */
+    --space-lg: 1.5rem;   /* 24px */
+    --space-xl: 2rem;     /* 32px */
+
+    --glass-blur: blur(16px);
+    --font-ui: 'Outfit', sans-serif;
+    --font-heading: 'Oxanium', sans-serif;
+
+    --transition-speed: 0.22s;
+    --border-radius-sm: 4px; /* Sleek futuristic blocky corners */
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(5, 6, 11, 0.8);
+    border-left: 1px solid rgba(0, 242, 254, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 242, 254, 0.25);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 242, 254, 0.5);
+}
+
+/* Firefox scrollbar support */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 242, 254, 0.25) rgba(5, 6, 11, 0.8);
+}
+
+/* Immersive Cyber Backdrop & Scanlines */
+.cyber-grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background:
+        linear-gradient(rgba(0, 242, 254, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.015) 1px, transparent 1px);
+    background-size: 45px 45px;
+    background-position: center center;
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+
+body.gaming-theme {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 242, 254, 0.08) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-x: clip;
+    position: relative;
+}
+
+/* Ambient Glow Backgrounds */
+.bg-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-glow-1 {
+    background: radial-gradient(circle, var(--neon-purple) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+}
+
+.bg-glow-2 {
+    background: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+    bottom: -100px;
+    right: -200px;
+}
