@@ -2,7 +2,7 @@
 
 [![Build status on main](https://img.shields.io/github/actions/workflow/status/Wallert/CStoRate/ci.yml?branch=main&label=build)](https://github.com/Wallert/CStoRate/actions/workflows/ci.yml?query=branch%3Amain)
 [![Latest release](https://img.shields.io/github/v/release/Wallert/CStoRate?color=007ec6)](https://github.com/Wallert/CStoRate/releases/latest)
-[![License](https://img.shields.io/github/license/Wallert/CStoRate?color=8957e5)](LICENSE)
+[![License](https://img.shields.io/github/license/Wallert/CStoRate?label=license&color=blueviolet)](LICENSE)
 
 Rank your favourite Steam games, customise your tiers and share the finished board. No account required.
 
