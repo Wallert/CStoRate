@@ -102,7 +102,6 @@ export const controls = {
             trashDropzone: document.getElementById('trash-dropzone'),
             poolCount: document.getElementById('pool-count'),
             poolEmptyState: document.getElementById('pool-empty-state'),
-            templatesGrid: document.getElementById('templates-grid'),
             libraryGrid: document.getElementById('library-grid'),
             libraryCount: document.getElementById('library-count'),
 
@@ -261,7 +260,7 @@ export const controls = {
         if (this.dom.btnExportJson) this.dom.btnExportJson.addEventListener('click', () => this.backupJson());
         if (this.dom.btnImportTrigger) this.dom.btnImportTrigger.addEventListener('click', () => this.dom.fileImport.click());
         if (this.dom.fileImport) this.dom.fileImport.addEventListener('change', (e) => this.importJson(e));
-        if (this.dom.btnReset) this.dom.btnReset.addEventListener('click', () => this.resetBoard());
+        if (this.dom.btnReset) this.dom.btnReset.addEventListener('click', () => this.clearTiers());
         if (this.dom.btnResetAll) this.dom.btnResetAll.addEventListener('click', () => this.fullResetBoard());
 
         // Add Row

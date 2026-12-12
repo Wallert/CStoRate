@@ -2,7 +2,7 @@
  * CStoRate E2E Test Suite - Tier 4: Real-World Application Scenarios (4 Full E2E Workflows)
  */
 
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 
 async function runTier4Tests(reporter) {
     reporter.startSuite("Tier 4: Real-World Application Scenarios");

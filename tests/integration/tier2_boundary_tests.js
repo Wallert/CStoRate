@@ -2,7 +2,7 @@
  * CStoRate E2E Test Suite - Tier 2: Boundary & Corner Cases (40 Tests)
  */
 
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 
 async function runTier2Tests(reporter) {
     reporter.startSuite("Tier 2: Boundary & Corner Cases");

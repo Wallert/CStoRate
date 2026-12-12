@@ -1,17 +1,17 @@
 /**
- * CStoRate - Master E2E Automated Test Runner
+ * CStoRate - DOM integration and regression test runner
  */
 
-const { runEditorTests } = require('./editor_tests');
-const { runTier1Tests } = require('./tier1_feature_tests');
-const { runTier2Tests } = require('./tier2_boundary_tests');
-const { runTier3Tests } = require('./tier3_cross_feature_tests');
-const { runTier4Tests } = require('./tier4_real_world_tests');
-const { runTier5Tests } = require('./tier5_adversarial_tests');
-const { runReleaseRegressionTests } = require('./release_regression_tests');
-const { runAuditRegressionTests } = require('./audit_regression_tests');
-const { runSearchRegressionTests } = require('./search_regression_tests');
-const { runMobileUiRegressionTests } = require('./mobile_ui_regression_tests');
+const { runEditorTests } = require('./integration/editor_tests');
+const { runTier1Tests } = require('./integration/tier1_feature_tests');
+const { runTier2Tests } = require('./integration/tier2_boundary_tests');
+const { runTier3Tests } = require('./integration/tier3_cross_feature_tests');
+const { runTier4Tests } = require('./integration/tier4_real_world_tests');
+const { runTier5Tests } = require('./integration/tier5_adversarial_tests');
+const { runReleaseRegressionTests } = require('./regression/release_regression_tests');
+const { runAuditRegressionTests } = require('./regression/audit_regression_tests');
+const { runSearchRegressionTests } = require('./regression/search_regression_tests');
+const { runMobileUiRegressionTests } = require('./regression/mobile_ui_regression_tests');
 const { assertNoRuntimeErrors, closeTestEnvironments } = require('./harness');
 
 class TestReporter {
@@ -69,7 +69,7 @@ class TestReporter {
     printSummary() {
         const totalDuration = Date.now() - this.startTime;
         console.log(`\n==================================================`);
-        console.log(`E2E TEST RUNNER SUMMARY RESULTS`);
+        console.log(`DOM TEST RUNNER SUMMARY RESULTS`);
         console.log(`==================================================`);
         console.log(`Total Suites: 10`);
         console.log(`Total Tests:  ${this.totalTests}`);
@@ -95,7 +95,7 @@ class TestReporter {
 async function main() {
     const reporter = new TestReporter();
     
-    console.log("Starting CStoRate E2E Test Suite Execution...");
+    console.log("Starting CStoRate DOM Test Suite Execution...");
     console.log(`Timestamp: ${new Date().toISOString()}`);
 
     try {

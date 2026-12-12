@@ -1,17 +1,17 @@
 {
   "name": "steam-tier-master",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "CantStop to rate - Sleek, premium interactive Steam Gaming Tier List Maker.",
   "main": "index.html",
   "scripts": {
     "dev": "node scripts/dev-server.js",
     "test": "npm run test:core && npm run test:stress && npm run test:server",
     "test:core": "node tests/run_tests.js",
-    "test:stress": "node tests/tier5_stress_tests.js",
-    "test:server": "node tests/dev_server_tests.js",
-    "check": "node --input-type=module --check < app.js && node --check scripts/dev-server.js && npm test",
-    "test:browser": "playwright test",
-    "test:headed": "playwright test --headed"
+    "test:stress": "node tests/stress/tier5_stress_tests.js",
+    "test:server": "node tests/server/dev_server_tests.js",
+    "check": "node --input-type=module --check < assets/js/app.js && node --check scripts/dev-server.js && npm test",
+    "test:browser": "playwright test --config tests/e2e/playwright.config.js",
+    "test:headed": "npm run test:browser -- --headed"
   },
   "engines": {
     "node": "^20.19.0 || ^22.12.0 || >=24.0.0"

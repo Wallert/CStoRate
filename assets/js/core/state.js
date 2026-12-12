@@ -110,9 +110,5 @@ export const state = {
             "Reset All",
             true
         );
-    },
-
-    resetBoard() {
-        this.clearTiers();
     }
 };

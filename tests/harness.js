@@ -15,7 +15,7 @@ try {
 }
 
 const htmlPath = path.join(__dirname, '../index.html');
-const appJsPath = path.join(__dirname, '../app.js');
+const appJsPath = path.join(__dirname, '../assets/js/app.js');
 
 const htmlContent = fs.readFileSync(htmlPath, 'utf8');
 // jsdom's synchronous window.eval needs one script. Browsers load native modules.
@@ -41,8 +41,8 @@ function createTestEnvironment(initialLocalStorage = {}, { manualConfirm = false
     };
 
     const cleanHtmlContent = htmlContent
-        .replace('<script type="module" src="app.js"></script>', '')
-        .replace('<link rel="stylesheet" href="style.css">', '');
+        .replace('<script type="module" src="assets/js/app.js"></script>', '')
+        .replace('<link rel="stylesheet" href="assets/css/style.css">', '');
 
     // Instantiate JSDOM
     const dom = new JSDOM(cleanHtmlContent, {

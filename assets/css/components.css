@@ -112,31 +112,6 @@ input[type="text"]:focus {
     background: rgba(0, 0, 0, 0.5);
 }
 
-select.gaming-select {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius-sm);
-    color: #fff;
-    padding: 0.65rem 0.8rem;
-    font-family: var(--font-ui);
-    font-size: 0.9rem;
-    outline: none;
-    transition: all var(--transition-speed) ease;
-    width: 100%;
-    cursor: pointer;
-}
-
-select.gaming-select:focus {
-    border-color: var(--neon-purple);
-    box-shadow: 0 0 10px rgba(189, 147, 249, 0.25);
-    background: rgba(0, 0, 0, 0.5);
-}
-
-select.gaming-select option {
-    background: #0f111a;
-    color: #fff;
-}
-
 .flex-input-row {
     display: flex;
     gap: 8px;
@@ -284,45 +259,6 @@ select.gaming-select option {
 }
 .board-search-result:hover { background: rgba(189, 147, 249, 0.12); }
 .board-search-result:focus-visible { outline: 2px solid var(--neon-purple); outline-offset: -2px; }
-
-/* Quick Add badges */
-.quick-add-section {
-    margin-top: 1rem;
-}
-
-.label-heading {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    font-weight: 600;
-    display: block;
-    margin-bottom: 0.5rem;
-}
-
-.quick-add-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.badge-btn {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all var(--transition-speed) ease;
-}
-
-.badge-btn:hover {
-    background: rgba(189, 147, 249, 0.1);
-    border-color: var(--neon-purple);
-    color: #fff;
-    transform: translateY(-1px);
-}
 
 /* Actions Panel */
 .actions-grid {

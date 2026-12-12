@@ -2,7 +2,7 @@
  * CStoRate E2E Test Suite - Tier 3: Cross-Feature Combinations (8 Pairwise Interaction Tests)
  */
 
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 
 async function runTier3Tests(reporter) {
     reporter.startSuite("Tier 3: Cross-Feature Combinations");

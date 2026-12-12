@@ -54,7 +54,7 @@ export const search = {
                     if (this.searchCache.size > 100) this.searchCache.delete(this.searchCache.keys().next().value);
                     this.renderSearchDropdown(items);
                 } else {
-                    this.searchLocalTemplates(query);
+                    this.renderSearchMessage('No games found. Try App ID directly.');
                 }
             } catch (err) {
                 if (signal.aborted || err.name === 'AbortError') return;
@@ -67,10 +67,6 @@ export const search = {
                 }
             }
         }, 400);
-    },
-
-    searchLocalTemplates(query) {
-        this.renderSearchMessage('No games found. Try App ID directly.');
     },
 
     renderSearchMessage(message, isError = false) {

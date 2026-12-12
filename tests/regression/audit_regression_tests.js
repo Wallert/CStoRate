@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 const wait = () => new Promise(resolve => setTimeout(resolve, 15));
 const board = (title = 'Imported') => ({ title, tiers: [], pool: [], cardStyle: 'horizontal', cardSize: 'medium' });
 const game = id => ({ id, name: `Game ${id}`, image: '' });

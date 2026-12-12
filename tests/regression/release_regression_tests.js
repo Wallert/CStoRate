@@ -1,4 +1,4 @@
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 
 async function runReleaseRegressionTests(reporter) {
     reporter.startSuite('Release Regression: Production Readiness');

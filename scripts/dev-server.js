@@ -6,11 +6,11 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const staticFiles = new Map([
     ['/', ['index.html', 'text/html; charset=utf-8']],
-    ['/index.html', ['index.html', 'text/html; charset=utf-8']],
-    ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
-    ['/style.css', ['style.css', 'text/css; charset=utf-8']]
+    ['/index.html', ['index.html', 'text/html; charset=utf-8']]
 ]);
 for (const asset of [
+    'js/app.js',
+    'css/style.css',
     'css/base.css',
     'css/layout.css',
     'css/components.css',
@@ -38,7 +38,7 @@ for (const asset of [
     'js/ui/dialogs.js',
     'js/ui/controls.js',
 ]) {
-    staticFiles.set('/' + asset, [asset, asset.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8']);
+    staticFiles.set('/assets/' + asset, ['assets/' + asset, asset.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8']);
 }
 const MAX_RESPONSE_BYTES = 5 * 1024 * 1024;
 

@@ -2,7 +2,7 @@
  * CStoRate E2E Test Suite - Tier 1: Feature Coverage (40 Tests)
  */
 
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 
 async function runTier1Tests(reporter) {
     reporter.startSuite("Tier 1: Feature Coverage");
@@ -348,7 +348,7 @@ async function runTier1Tests(reporter) {
         const listId = app.state.id;
         
         // Reset state
-        app.resetBoard();
+        app.clearTiers();
         helpers.typeInput('#list-title', 'Empty');
         
         // Load saved list
@@ -556,7 +556,7 @@ async function runTier1Tests(reporter) {
     });
 
     await reporter.test("T1_SHARE_01: Generate share URL encodes board state and decodes on init", async () => {
-        const { app, helpers, createTestEnvironment: createEnv } = require('./harness');
+        const { app, helpers, createTestEnvironment: createEnv } = require('../harness');
         const env1 = createTestEnvironment();
         env1.app.addGameToPool('570', 'Dota 2', 'http://img');
         

@@ -1,4 +1,12 @@
-# Release Notes — CantStop to rate (CStoRate)
+# Changelog — CantStop to rate (CStoRate)
+
+## v1.1.1 — Project cleanup
+
+December 12, 2026
+
+- Group site code and styles under `assets/`, README images under `docs/images/` and tests by purpose under `tests/`.
+- Remove unused quick-add and select styles, the old templates lookup and redundant board and search helpers.
+- Update the local server, Playwright configuration and test commands for the new paths. Verify JavaScript and CSS responses from the local server.
 
 ## v1.1.0 — Editor history
 

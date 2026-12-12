@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const http = require('node:http');
-const { createServer } = require('../scripts/dev-server');
+const { createServer } = require('../../scripts/dev-server');
 
 async function main() {
     const upstreamRequests = [];
@@ -29,7 +29,15 @@ async function main() {
             assert.equal(result.headers['x-content-type-options'], 'nosniff');
         });
         await check('HEAD returns headers without a body', async () => {
-            const result = await request('/app.js', 'HEAD'); assert.equal(result.status, 200); assert.equal(result.body, '');
+            const result = await request('/assets/js/app.js', 'HEAD'); assert.equal(result.status, 200); assert.equal(result.body, '');
+        });
+        await check('Editor modules and styles load under assets with correct MIME types', async () => {
+            for (const file of ['js/app.js', 'js/core/history.js', 'css/style.css', 'css/board.css']) {
+                const result = await request('/assets/' + file);
+                assert.equal(result.status, 200, file);
+                assert.match(result.headers['content-type'], file.endsWith('.css') ? /^text\/css/ : /^text\/javascript/);
+                assert(result.body.length > 0);
+            }
         });
         await check('Private files, archive and directory listings are unavailable', async () => {
             for (const target of ['/.git/config', '/CStoRate.rar', '/node_modules/', '/package.json', '/scripts/dev-server.js', '/../MEMORY.md', '/%2e%2e/%2e%2e/secret']) {
@@ -65,7 +73,7 @@ async function main() {
             assert.equal((await request('/api/appdetails/?appids=570')).status, 502);
             assert(canceled);
         });
-        console.log(`Local server: ${passed}/8 passed`);
+        console.log(`Local server: ${passed}/9 passed`);
     } finally {
         server.closeAllConnections();
         await new Promise(resolve => server.close(resolve));

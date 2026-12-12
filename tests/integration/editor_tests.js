@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 
 async function runEditorTests(reporter) {
     reporter.startSuite('Editor history and draft ownership');

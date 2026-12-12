@@ -10,7 +10,7 @@
  * - Category 6: Boundary Edge & Fallback Stress (Untrusted Schemes, Canvas Control Cleanup)
  */
 
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 
 async function runTier5Tests(reporter) {
     reporter.startSuite("Tier 5: Adversarial Coverage Hardening");

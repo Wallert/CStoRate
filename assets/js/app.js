@@ -1,20 +1,20 @@
-import { LEGACY_LIBRARY, DRAFT_PREFIX, LIST_PREFIX } from './js/config.js';
-import { defaultBoard } from './js/core/defaults.js';
-import { steam } from './js/services/steam.js';
-import { historyControls } from './js/core/history.js';
-import { storage } from './js/core/storage.js';
-import { state } from './js/core/state.js';
-import { board } from './js/features/board.js';
-import { cards } from './js/features/cards.js';
-import { gestures } from './js/features/drag-drop.js';
-import { tiers } from './js/features/tiers.js';
-import { library } from './js/features/library.js';
-import { sharing } from './js/features/sharing.js';
-import { portable } from './js/features/export.js';
-import { validation } from './js/core/import.js';
-import { search } from './js/features/search.js';
-import { dialogs } from './js/ui/dialogs.js';
-import { controls } from './js/ui/controls.js';
+import { LEGACY_LIBRARY, DRAFT_PREFIX, LIST_PREFIX } from './config.js';
+import { defaultBoard } from './core/defaults.js';
+import { steam } from './services/steam.js';
+import { historyControls } from './core/history.js';
+import { storage } from './core/storage.js';
+import { state } from './core/state.js';
+import { board } from './features/board.js';
+import { cards } from './features/cards.js';
+import { gestures } from './features/drag-drop.js';
+import { tiers } from './features/tiers.js';
+import { library } from './features/library.js';
+import { sharing } from './features/sharing.js';
+import { portable } from './features/export.js';
+import { validation } from './core/import.js';
+import { search } from './features/search.js';
+import { dialogs } from './ui/dialogs.js';
+import { controls } from './ui/controls.js';
 
 class TierListApp {
     constructor() {

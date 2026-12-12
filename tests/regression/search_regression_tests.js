@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 const wait = () => new Promise(resolve => setTimeout(resolve, 450));
 
 async function runSearchRegressionTests(reporter) {

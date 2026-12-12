@@ -3,7 +3,7 @@
  * Written by Challenger 2
  */
 
-const { createTestEnvironment, assertNoRuntimeErrors, closeTestEnvironments } = require('./harness.js');
+const { createTestEnvironment, assertNoRuntimeErrors, closeTestEnvironments } = require('../harness.js');
 
 async function runTier5StressSuite() {
     const results = [];

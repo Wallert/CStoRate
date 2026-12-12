@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { createTestEnvironment } = require('./harness');
+const { createTestEnvironment } = require('../harness');
 
 const settle = () => new Promise(resolve => setTimeout(resolve, 10));
 

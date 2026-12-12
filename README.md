@@ -2,9 +2,9 @@
 
 Rank your Steam games, save multiple tier lists in your browser, and share a link or export your board as a PNG.
 
-<a href="https://wallert.github.io/CStoRate/"><img src="docs/try-cstorate.svg" width="148" height="39" align="absmiddle" alt="Try CStoRate now"></a> &nbsp; **[Open&nbsp;tier&nbsp;list&nbsp;maker](https://wallert.github.io/CStoRate/)**
+<a href="https://wallert.github.io/CStoRate/"><img src="docs/images/try-cstorate.svg" width="148" height="39" align="absmiddle" alt="Try CStoRate now"></a> &nbsp; **[Open&nbsp;tier&nbsp;list&nbsp;maker](https://wallert.github.io/CStoRate/)**
 
-![A completed board with Portal 2, Elden Ring and Baldur’s Gate 3 in tier S and five more games ranked in tiers A and B.](docs/tier-list-preview.png)
+![A completed board with Portal 2, Elden Ring and Baldur’s Gate 3 in tier S and five more games ranked in tiers A and B.](docs/images/tier-list-preview.png)
 
 ---
 
@@ -71,14 +71,15 @@ The check command validates JavaScript syntax and runs offline DOM integration/r
 
 ## Project layout
 
-- **app.js** connects native JavaScript modules in **js/core**, **js/features**, **js/services** and **js/ui**. Run the site over HTTP so browsers can load module imports.
-- **style.css** imports the component styles in **css** in cascade order.
-- **scripts/dev-server.js** lists the public assets. Register new JavaScript and CSS files there.
-- **tests** covers the DOM, stress cases and server. Only the jsdom harness uses esbuild to evaluate the modules together. **e2e** tests the browser site directly.
+- [assets/js](assets/js/) contains the editor modules. [app.js](assets/js/app.js) connects the board, library, Steam requests and interface. Run the site over HTTP so browsers can load the modules.
+- [assets/css](assets/css/) contains the component stylesheets. [style.css](assets/css/style.css) specifies their loading order.
+- [scripts/dev-server.js](scripts/dev-server.js) serves the public assets. Register new JavaScript and CSS files in its asset list.
+- [tests](tests/) groups the integration, regression, stress, server and browser suites. The DOM tests use jsdom and esbuild. Playwright loads the site directly using [its configuration](tests/e2e/playwright.config.js).
+- [docs](docs/) holds the [changelog](docs/CHANGELOG.md) and README images.
 
 ## Deployment
 
-In GitHub, open **Settings → Pages**, select **Deploy from a branch**, then choose **main** and **/ (root)**. GitHub Pages serves `index.html`, `style.css`, `app.js`, `css/` and `js/` directly without a build step. Check the deployment in the repository’s Actions tab and the version in the live site’s footer.
+In GitHub, open **Settings → Pages**, select **Deploy from a branch**, then choose **main** and **/ (root)**. GitHub Pages serves `index.html` and `assets/` directly without a build step. Check the deployment in the repository’s Actions tab and the version in the live site’s footer.
 
 The local Node.js server proxies Steam requests during development. On GitHub Pages, the app uses Jina Reader and falls back to AllOrigins. If a provider is unavailable or rate-limited, use **Retry search**.
 
@@ -86,7 +87,7 @@ On a host with your own Steam proxy, add `<meta name="steam-proxy" content="/ste
 
 ## Releases
 
-Current version **1.1.0**. See [GitHub Releases](https://github.com/Wallert/CStoRate/releases) for tagged versions and [release notes](RELEASE_NOTES.md) for the full history.
+Current version **1.1.1**. See [GitHub Releases](https://github.com/Wallert/CStoRate/releases) for tagged versions and [changelog](docs/CHANGELOG.md) for the full history.
 
 ---
 

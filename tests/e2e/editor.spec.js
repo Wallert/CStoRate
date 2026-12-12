@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const modules = path.join(__dirname, '..', 'node_modules');
+const modules = path.join(__dirname, '../..', 'node_modules');
 const fixture = { title: 'Legacy board', pool: [], tiers: [
     { id: 'old', label: 'S', color: '#ff79c6', games: [{ id: '620', name: 'Portal 2', image: '' }] }
 ] };
