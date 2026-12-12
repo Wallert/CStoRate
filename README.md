@@ -40,4 +40,4 @@ HTML · CSS · JavaScript · [Lucide](https://lucide.dev/) · [html2canvas](http
 
 ## 📜 License
 
-[MIT](LICENSE) © Vitalii / CStoRate
+[MIT](LICENSE) © 2026 Wallert

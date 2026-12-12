@@ -23,7 +23,7 @@
     "allorigins",
     "html2canvas"
   ],
-  "author": "Vitalii",
+  "author": "Wallert",
   "license": "MIT",
   "devDependencies": {
     "@playwright/test": "^1.66.0",
