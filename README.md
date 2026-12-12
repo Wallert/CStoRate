@@ -66,7 +66,7 @@ On a host with your own Steam proxy, add `<meta name="steam-proxy" content="/ste
 
 ## Releases
 
-Current version **1.0.7**. See [GitHub Releases](https://github.com/Wallert/CStoRate/releases) for tagged versions and [release notes](RELEASE_NOTES.md) for the full history.
+Current version **1.0.8**. See [GitHub Releases](https://github.com/Wallert/CStoRate/releases) for tagged versions and [release notes](RELEASE_NOTES.md) for the full history.
 
 ---
 

@@ -57,7 +57,7 @@ async function runAuditRegressionTests(reporter) {
         const { app, helpers } = createTestEnvironment();
         app.state.pool.push(game('570'));
         app.moveGameToDestination('570', 'pool', 'tier-s');
-        assert.equal(JSON.parse(helpers.getStorage().steam_tier_master_autosave).tiers[0].games[0].id, '570');
+        assert.equal(JSON.parse(helpers.getStorage()[app.draftKey]).tiers[0].games[0].id, '570');
     });
     await reporter.test('Interactive additions respect the import limits', () => {
         const { app } = createTestEnvironment();

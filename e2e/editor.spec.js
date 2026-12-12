@@ -138,3 +138,62 @@ test('desktop and phone widths keep controls within the viewport', async ({page}
         if (process.env.CAPTURE) await page.screenshot({path:'.artifacts/'+process.env.CAPTURE+'/'+width+'.png', fullPage:true, animations:'disabled'});
     }
 });
+
+async function twoTabs(page, context) {
+    await page.fill('#list-title', 'Original');
+    await page.click('#btn-save');
+    await expect(page.locator('#library-count')).toHaveText('1');
+    const other = await context.newPage();
+    await other.goto('/');
+    await expect(other.locator('#list-title')).toHaveValue('Original');
+    return other;
+}
+
+test('concurrent writes keep separate drafts and offer a copy', async ({page,context}) => {
+    const other = await twoTabs(page,context);
+    await add(page,'111');
+    await add(other,'222');
+    await Promise.all([page.click('#btn-save'), other.click('#btn-save')]);
+    const dialogs = [page,other].map(tab => tab.locator('#conflict-modal'));
+    await expect.poll(async () => (await Promise.all(dialogs.map(d => d.isVisible()))).filter(Boolean).length).toBe(1);
+    const stale = await dialogs[0].isVisible() ? page : other;
+    await stale.click('#btn-conflict-cancel');
+    await Promise.all([page.reload(), other.reload()]);
+    await expect(page.locator('.game-card')).toHaveAttribute('data-game-id','111');
+    await expect(other.locator('.game-card')).toHaveAttribute('data-game-id','222');
+    await stale.click('#btn-save');
+    await stale.click('#btn-conflict-copy');
+    await stale.click('#tab-button-library');
+    await expect(stale.locator('.btn-load-list')).toHaveCount(2);
+    await expect(stale.locator('#other-drafts')).toBeVisible();
+});
+
+test('clean tabs follow a newer version and edited tabs can recover after loading it', async ({page,context}) => {
+    const other = await twoTabs(page,context);
+    await add(page,'111');
+    await page.click('#btn-save');
+    await expect(other.locator('.game-card')).toHaveCount(1);
+    await add(other,'222');
+    await add(page,'333');
+    await page.click('#btn-save');
+    await expect(page.locator('#save-status')).toHaveText('Saved locally');
+    await other.click('#btn-save');
+    await other.click('#btn-conflict-load');
+    await expect(other.locator('[data-game-id="333"]')).toHaveCount(1);
+    await other.click('#btn-restore-board');
+    await expect(other.locator('[data-game-id="222"]')).toHaveCount(1);
+});
+
+test('a deleted list cannot be resurrected by a stale save', async ({page,context}) => {
+    const other = await twoTabs(page,context);
+    await add(other,'222');
+    await page.click('#tab-button-library');
+    await page.click('.btn-delete-list');
+    await page.click('#btn-confirm-ok');
+    await expect(other.locator('#library-count')).toBeHidden();
+    await other.click('#btn-save');
+    await expect(other.locator('#conflict-modal')).toBeVisible();
+    await expect(other.locator('#btn-conflict-load')).toBeHidden();
+    await other.keyboard.press('Escape');
+    await expect(other.locator('.game-card')).toHaveCount(1);
+});

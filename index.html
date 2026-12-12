@@ -246,6 +246,10 @@
                         <p>Locally stored gaming tier lists in your browser.</p>
                     </div>
                     
+                    <details id="other-drafts" hidden>
+                        <summary>Drafts from other tabs</summary>
+                        <ul></ul>
+                    </details>
                     <div class="library-grid" id="library-grid">
                         <!-- Populated dynamically from LocalStorage -->
                     </div>
@@ -255,7 +259,7 @@
         </main>
         
         <footer class="app-footer">
-            <p>CantStop to rate &copy; 2026 — Steam Gaming Tier List Master v1.0.7</p>
+            <p>CantStop to rate &copy; 2026 — Steam Gaming Tier List Master v1.0.8</p>
         </footer>
     </div>
 
@@ -345,6 +349,15 @@
     </div>
 
     <!-- Notification Toast -->
+    <div class="modal-overlay" id="conflict-modal" role="dialog" aria-modal="true" aria-labelledby="conflict-title" aria-describedby="conflict-message" aria-hidden="true">
+        <div class="modal-content glassmorphism">
+            <h3 id="conflict-title">This list changed in another tab</h3>
+            <p id="conflict-message"></p>
+            <button class="btn btn-primary btn-block" id="btn-conflict-copy">Save as a new copy</button>
+            <button class="btn btn-outline btn-block" id="btn-conflict-load">Load latest version</button>
+            <button class="btn btn-outline btn-block" id="btn-conflict-cancel">Cancel</button>
+        </div>
+    </div>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
 
     <script src="app.js"></script>

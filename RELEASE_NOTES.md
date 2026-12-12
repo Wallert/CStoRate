@@ -1,5 +1,11 @@
 # Release Notes — CantStop to rate (CStoRate)
 
+## v1.0.8 — Concurrent editing
+
+- Track a revision for each saved board. A stale editor can save a separate copy or load the new version.
+- Keep drafts and recovery snapshots separate per tab. Find older drafts in My Library.
+- Run offline Chromium checks including simultaneous writes, deletion and recovery.
+
 ## v1.0.7 — Library and Steam search fixes
 
 Released November 19, 2026.

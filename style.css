@@ -1507,6 +1507,13 @@ select.gaming-select option {
     gap: 1rem;
 }
 
+#other-drafts { margin: 1rem 0; }
+#other-drafts summary { cursor: pointer; }
+#other-drafts li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 8px; }
+#other-drafts li span { flex: 1 1 200px; overflow-wrap: anywhere; }
+#conflict-modal .modal-content { display: grid; gap: 1rem; }
+#conflict-message { line-height: 1.5; color: var(--text-muted); }
+
 /* Color Picker */
 .color-picker-grid {
     display: grid;

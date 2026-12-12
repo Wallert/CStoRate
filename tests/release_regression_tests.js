@@ -14,7 +14,7 @@ async function runReleaseRegressionTests(reporter) {
         app.fullResetBoard();
         app.loadSavedList(savedId);
 
-        const autosave = JSON.parse(window.localStorage.getItem('steam_tier_master_autosave'));
+        const autosave = JSON.parse(window.localStorage.getItem(app.draftKey));
         reporter.assert(autosave.listTitle === 'Release Candidate', 'Loaded title must be written to autosave');
         reporter.assert(autosave.pool.some(game => game.id === '570'), 'Loaded games must be written to autosave');
     });

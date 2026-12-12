@@ -4,6 +4,7 @@
 const BOARD_LIMITS = Object.freeze({ tiers: 50, games: 1000, jsonBytes: 5 * 1024 * 1024, shareChars: 500000 });
 const DEFAULT_TITLE = 'My Ultimate Gaming Tier List';
 const LEGACY_LIBRARY = 'steam_tier_master_library';
+const DRAFT_PREFIX = 'steam_tier_master_draft:';
 const LIST_PREFIX = 'steam_tier_master_list:';
 
 function newListId() {
@@ -105,6 +106,7 @@ class TierListApp {
         this.activeModal = null;
         this.lastFocusedElement = null;
 
+        this.initDraft();
         this.init();
     }
 
@@ -122,7 +124,7 @@ class TierListApp {
 
     boardSnapshot() {
         return {
-            id: this.state.id,
+            id: this.state.id, revision: this.baseRevision,
             listTitle: this.state.listTitle.trim() || DEFAULT_TITLE,
             tiers: this.state.tiers, pool: this.state.pool,
             cardStyle: this.state.cardStyle, cardSize: this.state.cardSize
@@ -148,10 +150,91 @@ class TierListApp {
         this.dom.steamSearch?.removeAttribute('aria-activedescendant');
     }
 
+    // A fresh navigation (including Duplicate Tab) forks the draft. Only a reload
+    // reuses a writer key. Other tabs' snapshots remain available after restart.
+    initDraft() {
+        let previous;
+        try {
+            if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload') {
+                previous = sessionStorage.getItem(DRAFT_PREFIX);
+            }
+        } catch { /* Storage may be blocked. */ }
+        this.draftKey = previous?.startsWith(DRAFT_PREFIX) ? previous : DRAFT_PREFIX + newListId();
+        try { sessionStorage.setItem(DRAFT_PREFIX, this.draftKey); } catch { /* use latest */ }
+        this.recoveryKey = this.draftKey + ':previous';
+        this.baseRevision = 0;
+    }
+
+    listDrafts() {
+        const drafts = [];
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (!key?.startsWith(DRAFT_PREFIX) || key.endsWith(':previous')) continue;
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (!raw || raw.length > BOARD_LIMITS.jsonBytes) continue;
+                    const { listTitle, savedAt } = JSON.parse(raw);
+                    if (typeof listTitle === 'string' && Number.isFinite(savedAt)) {
+                        drafts.push({ key, listTitle, savedAt });
+                    }
+                } catch { /* Ignore a damaged entry without hiding other drafts. */ }
+            }
+        } catch { /* Unavailable local storage. */ }
+        return drafts.sort((a, b) => b.savedAt - a.savedAt);
+    }
+
+    renderDrafts() {
+        const root = document.getElementById('other-drafts');
+        const rows = root.querySelector('ul');
+        rows.replaceChildren();
+        for (const draft of this.listDrafts()) {
+            if (draft.key === this.draftKey) continue;
+            const row = document.createElement('li');
+            const name = document.createElement('span');
+            name.textContent = draft.listTitle + ' · ' + new Date(draft.savedAt).toLocaleString();
+            const open = document.createElement('button');
+            open.className = 'btn btn-outline';
+            open.textContent = 'Open copy';
+            open.onclick = () => {
+                try {
+                    const data = JSON.parse(localStorage.getItem(draft.key));
+                    const config = this.validateAndSanitizeImport({ ...data, title: data.listTitle });
+                    if (!this.preservePreviousBoard()) return;
+                    this.applyBoard(config);
+                    this.switchTab('builder');
+                } catch { this.showToast('Could not open this draft.', 'error'); }
+            };
+            const remove = document.createElement('button');
+            remove.className = 'btn btn-outline';
+            remove.textContent = 'Discard';
+            remove.onclick = () => this.showConfirmModal('Discard draft', 'Delete this draft and its previous board?', () => {
+                try {
+                    const current = JSON.parse(localStorage.getItem(draft.key));
+                    if (current?.savedAt !== draft.savedAt) {
+                        this.showToast('This draft has changed. Check it again.', 'error');
+                    } else {
+                        localStorage.removeItem(draft.key);
+                        localStorage.removeItem(draft.key + ':previous');
+                    }
+                    this.renderDrafts();
+                } catch { this.showToast('Could not discard this draft.', 'error'); }
+            }, 'Discard');
+            row.append(name, open, remove);
+            rows.appendChild(row);
+        }
+        root.hidden = !rows.childElementCount;
+    }
+
+    previousBoard() {
+        return localStorage.getItem(this.recoveryKey) ||
+            (this.inheritedRecovery && localStorage.getItem(this.inheritedRecovery));
+    }
+
     preservePreviousBoard() {
         const snapshot = JSON.stringify(this.boardSnapshot());
         try {
-            localStorage.setItem('steam_tier_master_recovery', snapshot);
+            localStorage.setItem(this.recoveryKey, snapshot);
             this.updateRecoveryButton();
             return true;
         } catch (error) {
@@ -163,25 +246,26 @@ class TierListApp {
     updateRecoveryButton() {
         const button = document.getElementById('btn-restore-board');
         if (!button) return;
-        try { button.hidden = !localStorage.getItem('steam_tier_master_recovery'); }
+        try { button.hidden = !this.previousBoard(); }
         catch (error) { button.hidden = true; }
     }
 
     restorePreviousBoard() {
         try {
-            const raw = localStorage.getItem('steam_tier_master_recovery');
+            const raw = this.previousBoard();
             if (!raw || raw.length > BOARD_LIMITS.jsonBytes) throw new Error('No valid previous board');
             const config = JSON.parse(raw);
             const sanitized = this.validateAndSanitizeImport({ ...config, title: config.listTitle });
             if (!this.preservePreviousBoard()) return;
-            this.applyBoard(sanitized, config.id || null);
+            this.applyBoard(sanitized, config.id || null, config.revision || 0);
             this.showToast('Previous board restored. You can switch back with the same button.', 'success');
         } catch (error) {
             this.showToast('Could not restore the previous board', 'error');
         }
     }
 
-    applyBoard(config, id = null) {
+    applyBoard(config, id = null, revision = 0) {
+        this.baseRevision = revision;
         this.cancelPendingWork();
         if (this.activeModal) this.closeModal(this.activeModal);
         this.state.id = id;
@@ -221,9 +305,9 @@ class TierListApp {
             this.cacheDomElements();
             window.addEventListener('storage', event => {
                 if (event.key === null || event.key === LEGACY_LIBRARY || event.key.startsWith(LIST_PREFIX)) {
-                    this.loadLibraryFromStorage();
-                    this.updateLibraryBadge();
-                    this.renderLibrary();
+                    this.onLibraryChange();
+                } else if (event.key?.startsWith(DRAFT_PREFIX) && !document.getElementById('tab-library').hidden) {
+                    this.renderDrafts();
                 }
             });
             this.bindEvents();
@@ -497,6 +581,7 @@ class TierListApp {
                 if (this.activeModal === this.dom.mobileMoveModal) this.closeMobileModal();
                 else if (this.activeModal === this.dom.tierEditModal) this.closeTierEditModal();
                 else if (this.activeModal === this.dom.confirmModal) this.closeConfirmModal();
+                else if (this.activeModal) this.closeModal(this.activeModal);
             }
         });
 
@@ -1908,12 +1993,9 @@ class TierListApp {
                     if (!list || typeof list !== 'object' || !list.id) return [];
                     const sanitized = this.validateAndSanitizeImport(list);
                     return [{
+                        ...sanitized,
                         id: String(list.id),
-                        title: sanitized.title,
-                        tiers: sanitized.tiers,
-                        pool: sanitized.pool,
-                        cardStyle: sanitized.cardStyle,
-                        cardSize: sanitized.cardSize,
+                        revision: Number.isSafeInteger(list.revision) ? list.revision : 0,
                         lastEdited: typeof list.lastEdited === 'string' ? list.lastEdited : ''
                     }];
                 } catch (error) {
@@ -1950,27 +2032,96 @@ class TierListApp {
         this.dom.libraryCount.style.display = count > 0 ? 'inline-block' : 'none';
     }
 
-    saveActiveList() {
+    withLibraryLock(id, callback) {
+        const run = () => {
+            try { return callback(); }
+            catch { this.showToast('Cannot access the library. Download Save JSON.', 'error'); }
+        };
+        // Serialize the read/check/write across cooperating tabs, including deletes.
+        if (!navigator.locks) return run();
+        return navigator.locks.request(LIST_PREFIX + id, run).catch(() => {
+            this.showToast('Could not lock this list. Retry or download Save JSON.', 'error');
+        });
+    }
+
+    onLibraryChange() {
+        const old = this.state.savedLists.find(list => list.id === this.state.id);
+        this.loadLibraryFromStorage();
+        this.updateLibraryBadge();
+        this.renderLibrary();
+        if (!this.state.id) return;
+        const latest = this.state.savedLists.find(list => list.id === this.state.id);
+        if (latest?.revision === this.baseRevision) return;
+        const same = old && old.revision === this.baseRevision &&
+            old.title === this.state.listTitle && old.cardStyle === this.state.cardStyle &&
+            old.cardSize === this.state.cardSize &&
+            JSON.stringify([old.tiers, old.pool]) === JSON.stringify([this.state.tiers, this.state.pool]);
+        if (latest && same && !this.activeModal && !this._customDrag?.active && !this.draggedGameId &&
+            !this.activeImportReader && !this.activeDetailsAbortController && document.activeElement !== this.dom.listTitleInput) {
+            this.applyBoard(this.validateAndSanitizeImport(latest), latest.id, latest.revision);
+            this.showToast('Updated from another tab.', 'success');
+        } else {
+            this.showToast('This list changed in another tab. Save List to review your options.', 'error');
+        }
+    }
+
+    showSaveConflict(latest) {
+        const modal = document.getElementById('conflict-modal');
+        const load = document.getElementById('btn-conflict-load');
+        const copy = document.getElementById('btn-conflict-copy');
+        const close = () => this.closeModal(modal);
+        document.getElementById('conflict-message').textContent = latest
+            ? 'Another tab saved a newer version. Save a copy to keep both, or load the latest version. Your current board will be available under Restore previous board.'
+            : 'This list was deleted in another tab. Save your changes as a new copy.';
+        load.hidden = !latest;
+        load.onclick = () => {
+            close();
+            this.loadLibraryFromStorage();
+            this.loadSavedList(latest.id);
+        };
+        copy.onclick = () => { close(); this.saveActiveList(true); };
+        document.getElementById('btn-conflict-cancel').onclick = close;
+        this.openModal(modal, copy);
+    }
+
+    saveActiveList(asCopy = false) {
+        const id = this.state.id;
+        if (!id || asCopy) return this.commitList(newListId(), 1, asCopy);
+        const base = this.baseRevision;
+        return this.withLibraryLock(id, () => {
+            if (this.state.id !== id || this.baseRevision !== base) return;
+            this.loadLibraryFromStorage();
+            const latest = this.state.savedLists.find(list => list.id === id);
+            if (!latest || latest.revision !== base) return this.showSaveConflict(latest);
+            this.commitList(id, base + 1);
+        });
+    }
+
+    commitList(listId, revision, asCopy = false) {
         if (!this.state.listTitle.trim()) {
             this.showToast('Please give your tier list a title first', 'error');
             return;
         }
-        const listId = this.state.id || newListId();
+        const title = asCopy ? this.state.listTitle.slice(0, 113) + ' (Copy)' : this.state.listTitle;
         let config;
-        try { config = this.validateAndSanitizeImport({ ...this.boardSnapshot(), title: this.state.listTitle }); }
-        catch (error) { this.showToast(`Cannot save this board: ${error.message}`, 'error'); return; }
-        const list = { ...JSON.parse(JSON.stringify(config)), id: listId, lastEdited: new Date().toLocaleString() };
+        try { config = this.validateAndSanitizeImport({ ...this.boardSnapshot(), title }); }
+        catch (error) { this.showToast('Cannot save this board: ' + error.message, 'error'); return; }
+        const list = { ...config, id: listId, revision, lastEdited: new Date().toLocaleString() };
         if (!this.writeLibraryList(listId, list)) return;
         this.state.id = listId;
+        this.baseRevision = revision;
+        this.state.listTitle = config.title;
+        this.dom.listTitleInput.value = config.title;
+        this.dom.boardTitleDisplay.textContent = config.title.toUpperCase();
         this.saveAutoSave();
-        this.showToast(`Saved "${list.title}" successfully!`, 'success');
+        this.showToast('Saved "' + list.title + '" successfully!', 'success');
     }
 
     loadSavedList(listId) {
         const list = this.state.savedLists.find(l => l.id === listId);
         if (!list || !this.preservePreviousBoard()) return;
         const config = this.validateAndSanitizeImport(JSON.parse(JSON.stringify(list)));
-        this.applyBoard(config, list.id);
+        this.applyBoard(config, list.id, list.revision);
         this.switchTab('builder');
         this.showToast(`Loaded list "${list.title}"`, 'success');
     }
@@ -1980,12 +2131,26 @@ class TierListApp {
         if (!original) return;
         const clone = JSON.parse(JSON.stringify(original));
         clone.id = newListId();
+        clone.revision = 1;
         clone.title = `${original.title.slice(0, 113)} (Copy)`;
         clone.lastEdited = new Date().toLocaleString();
         if (this.writeLibraryList(clone.id, clone)) this.showToast(`Cloned list as "${clone.title}"`, 'success');
     }
 
-    deleteSavedList(listId) {
+    deleteSavedList(listId, revision = this.state.savedLists.find(item => item.id === listId)?.revision) {
+        return this.withLibraryLock(listId, () => {
+            this.loadLibraryFromStorage();
+            const current = this.state.savedLists.find(item => item.id === listId);
+            if (!current || current.revision !== revision) {
+                this.renderLibrary();
+                this.showToast('This list changed in another tab. Check it before deleting.', 'error');
+                return;
+            }
+            this.removeLibraryEntry(listId);
+        });
+    }
+
+    removeLibraryEntry(listId) {
         if (!this.writeLibraryList(listId, null)) return;
         if (this.state.id === listId) {
             this.state.id = null;
@@ -1995,6 +2160,7 @@ class TierListApp {
     }
 
     renderLibrary() {
+        this.renderDrafts();
         if (!this.dom.libraryGrid) return;
         this.dom.libraryGrid.replaceChildren();
 
@@ -2086,7 +2252,7 @@ class TierListApp {
                 this.showConfirmModal(
                     "Delete Tier List",
                     `Are you sure you want to permanently delete "${list.title || 'Untitled List'}"?`,
-                    () => this.deleteSavedList(list.id)
+                    () => this.deleteSavedList(list.id, list.revision)
                 );
             });
 
@@ -2473,6 +2639,7 @@ class TierListApp {
     // Navigation and dialogs
 
     switchTab(tabId) {
+        if (tabId === 'library') this.renderDrafts();
         if (this.dom.tabs) {
             this.dom.tabs.forEach(btn => {
                 const active = btn.dataset.tab === tabId;
@@ -2768,7 +2935,11 @@ class TierListApp {
 
     loadAutoSave() {
         try {
-            const data = localStorage.getItem('steam_tier_master_autosave');
+            const latest = this.listDrafts()[0];
+            const source = localStorage.getItem(this.draftKey) ? this.draftKey : latest?.key;
+            this.inheritedRecovery = source ? source + ':previous' : 'steam_tier_master_recovery';
+            this.updateRecoveryButton();
+            const data = localStorage.getItem(source || 'steam_tier_master_autosave');
             if (data) {
                 if (data.length > BOARD_LIMITS.jsonBytes) throw new Error('Autosave exceeds read budget');
                 const config = JSON.parse(data);
@@ -2781,6 +2952,7 @@ class TierListApp {
                         cardSize: config.cardSize
                     });
                     this.state.id = config.id ? String(config.id) : null;
+                    this.baseRevision = Number.isSafeInteger(config.revision) ? config.revision : 0;
                     this.state.listTitle = sanitized.title;
                     this.state.tiers = sanitized.tiers;
                     this.state.pool = sanitized.pool;
@@ -2802,9 +2974,9 @@ class TierListApp {
 
     saveAutoSave() {
         try {
-            const serialized = JSON.stringify(this.boardSnapshot());
+            const serialized = JSON.stringify({ ...this.boardSnapshot(), savedAt: Date.now() });
             if (serialized.length > BOARD_LIMITS.jsonBytes) throw new Error('Board exceeds storage budget');
-            localStorage.setItem('steam_tier_master_autosave', serialized);
+            localStorage.setItem(this.draftKey, serialized);
             this.isDirty = false;
             this.storageWarningShown = false;
             this.updateSaveStatus('Saved locally');
