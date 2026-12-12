@@ -110,6 +110,8 @@ body.gaming-theme {
 }
 
 /* Ambient Glow Backgrounds */
+.ambient-lights { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
 .bg-glow {
     position: absolute;
     width: 600px;

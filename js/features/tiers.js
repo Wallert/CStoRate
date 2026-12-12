@@ -4,7 +4,7 @@ import { allocateId } from '../core/validation.js';
 export const tiers = {
     moveRowOrder(index, direction) {
         const destIndex = index + direction;
-        if (destIndex < 0 || destIndex >= this.state.tiers.length) return;
+        if (!this.state.tiers[index] || !this.state.tiers[destIndex] || index === destIndex) return;
 
         this.recordEdit();
         // Swap tier positions

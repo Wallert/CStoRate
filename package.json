@@ -1,6 +1,6 @@
 {
   "name": "steam-tier-master",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "description": "CantStop to rate - Sleek, premium interactive Steam Gaming Tier List Maker.",
   "main": "index.html",
   "scripts": {

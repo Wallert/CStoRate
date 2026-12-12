@@ -202,16 +202,10 @@ export const board = {
     deleteGame(gameId, sourceId) {
         const stringId = String(gameId);
         const games = sourceId === 'pool' ? this.state.pool : this.state.tiers.find(t => t.id === sourceId)?.games;
-        if (!games?.some(game => String(game.id) === stringId)) return;
+        const index = games?.findIndex(game => String(game.id) === stringId) ?? -1;
+        if (index < 0) return;
         this.recordEdit();
-        if (sourceId === 'pool') {
-            this.state.pool = this.state.pool.filter(g => String(g.id) !== stringId);
-        } else {
-            const tier = this.state.tiers.find(t => t.id === sourceId);
-            if (tier) {
-                tier.games = tier.games.filter(g => String(g.id) !== stringId);
-            }
-        }
+        games.splice(index, 1);
 
         const node = document.querySelector(`.game-card[data-game-id="${gameId}"]`);
         if (node) node.remove();

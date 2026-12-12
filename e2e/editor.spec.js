@@ -113,6 +113,24 @@ test('html2canvas produces a real PNG', async ({page}) => {
     const png = fs.readFileSync(await (await download).path());
     expect(png.subarray(1,4).toString()).toBe('PNG');
     expect(png.readUInt32BE(16)).toBeGreaterThan(300);
+    // Verify that the blue test cover made it into the download.
+    const cover = await page.evaluate(async base64 => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + base64;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const pixels = ctx.getImageData(0, 0, image.width, image.height).data;
+        let count = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+            if (pixels[i] === 2 && pixels[i+1] === 132 && pixels[i+2] === 199) count++;
+        }
+        return count;
+    }, png.toString('base64'));
+    expect(cover).toBeGreaterThan(500);
 });
 
 test('legacy share link and recovery', async ({page}) => {
@@ -134,6 +152,7 @@ test('phone settings expand', async ({page}) => {
 test('desktop and phone widths keep controls within the viewport', async ({page}) => {
     for (const [width, height] of [[360,800],[390,844],[768,1024],[1366,768],[1920,1080],[2560,1440]]) {
         await page.setViewportSize({ width,height });
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         await expect.poll(() => page.evaluate(() => Math.ceil(Math.max(...Array.from(document.querySelectorAll(".board-toolbar, .tier-row, .sidebar, .app-header, .games-pool, .board-toolbar button"), el => el.getBoundingClientRect().right))))).toBeLessThanOrEqual(width);
         if (process.env.CAPTURE) await page.screenshot({path:'.artifacts/'+process.env.CAPTURE+'/'+width+'.png', fullPage:true, animations:'disabled'});
     }
@@ -251,4 +270,19 @@ test('previous drafts can be opened as a separate board after closing tabs', asy
     await reopened.locator('#other-drafts li').last().getByText('Open copy').click();
     await expect(reopened.locator('.game-card')).toHaveCount(1);
     await expect(reopened.locator('#btn-undo')).toBeDisabled();
+});
+
+test('relative JS and CSS imports load from a Pages project subdirectory', async ({page}) => {
+    await page.route('**/CStoRate/**', async route => {
+        const url = new URL(route.request().url());
+        url.pathname = url.pathname.replace('/CStoRate/', '/');
+        const response = await route.fetch({url: url.href});
+        await route.fulfill({response});
+    });
+    await page.goto('/CStoRate/');
+    await expect(page.locator('.tier-row')).toHaveCount(5);
+    await expect(page.locator('.history-controls')).toHaveCSS('display', 'flex');
+    await page.click('#btn-add-tier');
+    await page.click('#btn-undo');
+    await expect(page.locator('.tier-row')).toHaveCount(5);
 });

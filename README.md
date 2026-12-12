@@ -16,7 +16,8 @@ Rank your Steam games, save multiple tier lists in your browser, and share a lin
 - **Compact Phone Settings:** List Info, Add Games and Actions start collapsed on phone-width screens. Tap a heading to open it; list search stays visible. Desktop panels stay open.
 - **Card Styles:** Switch between horizontal banners and vertical posters, with adjustable card sizes.
 - **PNG & JSON Export:** Save high-resolution images of your tier lists or export your config to JSON.
-- **Auto-Save:** Saves your progress locally in your browser so you don't lose your work.
+- **Undo and Redo** let you reverse changes to the title, games, tiers and their order, including Clear Tiers and Reset All.
+- **Auto-Save** keeps a local draft for each tab. Use Save List to update a named list in My Library.
 
 ---
 
@@ -39,11 +40,21 @@ For the best search experience (and to bypass browser CORS limits on Steam API),
 - [Lucide Icons](https://lucide.dev/)
 - [html2canvas](https://html2canvas.hertzen.com/) for PNG image generation
 
+## Editing and recovery
+
+Use **Ctrl+Z** to undo and **Ctrl+Y** or **Ctrl+Shift+Z** to redo. On macOS use **Cmd+Z** and **Cmd+Shift+Z**. Text fields keep their native shortcuts. The toolbar buttons also work on phones.
+
+History holds up to 50 edits within a shared budget of 8,388,608 UTF-16 code units. Large boards may have fewer steps. Reloading, opening another board or saving a conflict copy clears the in-memory history. Search, card preferences and library operations stay outside undo history.
+
 ## Local data and recovery
+
+Reloading a tab restores its draft. A fresh tab starts from the most recent draft. Open **My Library → Drafts from other tabs** to open a copy of another draft or discard it. Drafts remain in browser storage after their tabs close and count toward its storage limit.
+
+When you save a list in one tab, other tabs without local edits can refresh automatically. If your own changes conflict, choose **Save as a new copy**, **Load latest version**, or **Cancel**. A deleted list can only be saved as a copy. Current browsers on localhost and HTTPS use Web Locks to serialize saves and deletes. Browsers without Web Locks still check revisions but cannot guarantee ordering for simultaneous writes.
 
 Autosave and My Library live in this browser profile and website origin. The status underneath the board controls shows whether the latest changes were saved, including when Actions is collapsed. If browser storage is blocked or full, open **Actions → Save JSON** before closing the tab.
 
-Loading JSON, a share link, a saved list, or Reset All preserves one previous board. Use **Restore previous board** to recover it, including after reload. This is one recovery slot, not a full undo history. JSON is the portable backup between localhost, GitHub Pages and other browsers.
+Loading JSON, a share link, a saved list, or Reset All preserves one previous board. Use **Restore previous board** to recover it, including after reload. This recovery slot is separate from Undo and Redo. JSON is the portable backup between localhost, GitHub Pages and other browsers.
 
 Boards support up to **50 tiers / 1000 games**. JSON imports are limited to **5 MiB** and combined image strings to **3 MiB**. Share links support up to **500,000 encoded characters**. Use JSON for larger boards.
 
@@ -52,13 +63,22 @@ Boards support up to **50 tiers / 1000 games**. JSON imports are limited to **5 
 ```bash
 npm ci
 npm run check
+npx playwright install chromium
+npm run test:browser
 ```
 
-The check command validates JavaScript syntax and runs offline DOM integration/regression tests, stress tests, and HTTP tests for the local server. Tests close their browser environments and return failing exit codes.
+The check command validates JavaScript syntax and runs offline DOM integration/regression tests, stress tests, and HTTP tests for the local server. Run **npm run test:headed** to watch Chromium. Playwright uses an isolated browser profile and local fixtures for Steam, images and CDN scripts. It checks app behavior independently of the live Steam providers. CI runs both suites on pushes to main and develop and on pull requests.
+
+## Project layout
+
+- **app.js** connects native JavaScript modules in **js/core**, **js/features**, **js/services** and **js/ui**. Run the site over HTTP so browsers can load module imports.
+- **style.css** imports the component styles in **css** in cascade order.
+- **scripts/dev-server.js** lists the public assets. Register new JavaScript and CSS files there.
+- **tests** covers the DOM, stress cases and server. Only the jsdom harness uses esbuild to evaluate the modules together. **e2e** tests the browser site directly.
 
 ## Deployment
 
-In GitHub, open **Settings → Pages**, select **Deploy from a branch**, then choose **main** and **/ (root)**. GitHub Pages serves `index.html`, `style.css` and `app.js` directly. Check the deployment in the repository’s Actions tab and the version in the live site’s footer.
+In GitHub, open **Settings → Pages**, select **Deploy from a branch**, then choose **main** and **/ (root)**. GitHub Pages serves `index.html`, `style.css`, `app.js`, `css/` and `js/` directly without a build step. Check the deployment in the repository’s Actions tab and the version in the live site’s footer.
 
 The local Node.js server proxies Steam requests during development. On GitHub Pages, the app uses Jina Reader and falls back to AllOrigins. If a provider is unavailable or rate-limited, use **Retry search**.
 
@@ -66,7 +86,7 @@ On a host with your own Steam proxy, add `<meta name="steam-proxy" content="/ste
 
 ## Releases
 
-Current version **1.0.8**. See [GitHub Releases](https://github.com/Wallert/CStoRate/releases) for tagged versions and [release notes](RELEASE_NOTES.md) for the full history.
+Current version **1.1.0**. See [GitHub Releases](https://github.com/Wallert/CStoRate/releases) for tagged versions and [release notes](RELEASE_NOTES.md) for the full history.
 
 ---
 

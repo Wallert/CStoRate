@@ -2,6 +2,7 @@ import { BOARD_LIMITS, DEFAULT_TITLE, LEGACY_LIBRARY, DRAFT_PREFIX, LIST_PREFIX 
 import { newListId } from './validation.js';
 
 export const storage = {
+    // New tabs can inherit sessionStorage, so reuse a writer key only on reload.
     initDraft() {
         let previous;
         try {
@@ -48,7 +49,9 @@ export const storage = {
             open.textContent = 'Open copy';
             open.onclick = () => {
                 try {
-                    const data = JSON.parse(localStorage.getItem(draft.key));
+                    const raw = localStorage.getItem(draft.key);
+                    if (!raw || raw.length > BOARD_LIMITS.jsonBytes) throw new Error('Invalid draft');
+                    const data = JSON.parse(raw);
                     const config = this.validateAndSanitizeImport({ ...data, title: data.listTitle });
                     if (!this.preservePreviousBoard()) return;
                     this.applyBoard(config);

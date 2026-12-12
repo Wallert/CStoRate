@@ -1,5 +1,12 @@
 # Release Notes — CantStop to rate (CStoRate)
 
+## v1.1.0 — Editor history
+
+- Undo or redo changes to games, tier settings, ordering, the board title and resets from the toolbar or keyboard. Keep up to 50 edits in memory with a shared size limit.
+- Recover drafts from other tabs and resolve concurrent edits before overwriting a saved list. Existing libraries, JSON files and shared links remain readable.
+- Split the editor into native JavaScript modules and component stylesheets. Keep the same Steam providers and static deployment.
+- Test Chromium with local fixtures for drag and drop, real PNG and JSON downloads, history, concurrent edits and responsive layouts.
+
 ## v1.0.8 — Concurrent editing
 
 - Track a revision for each saved board. A stale editor can save a separate copy or load the new version.
