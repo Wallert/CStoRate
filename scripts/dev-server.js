@@ -10,6 +10,27 @@ const staticFiles = new Map([
     ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
     ['/style.css', ['style.css', 'text/css; charset=utf-8']]
 ]);
+for (const asset of [
+    'js/config.js',
+    'js/core/validation.js',
+    'js/core/defaults.js',
+    'js/services/steam.js',
+    'js/core/storage.js',
+    'js/core/state.js',
+    'js/features/board.js',
+    'js/features/cards.js',
+    'js/features/drag-drop.js',
+    'js/features/tiers.js',
+    'js/features/library.js',
+    'js/features/sharing.js',
+    'js/features/export.js',
+    'js/core/import.js',
+    'js/features/search.js',
+    'js/ui/dialogs.js',
+    'js/ui/controls.js',
+]) {
+    staticFiles.set('/' + asset, [asset, asset.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8']);
+}
 const MAX_RESPONSE_BYTES = 5 * 1024 * 1024;
 
 function steamTarget(url) {

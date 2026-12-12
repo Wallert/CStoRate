@@ -18,7 +18,10 @@ const htmlPath = path.join(__dirname, '../index.html');
 const appJsPath = path.join(__dirname, '../app.js');
 
 const htmlContent = fs.readFileSync(htmlPath, 'utf8');
-const appJsContent = fs.readFileSync(appJsPath, 'utf8');
+// jsdom's synchronous window.eval needs one script. Browsers load native modules.
+const appJsContent = require('esbuild').buildSync({
+    entryPoints: [appJsPath], bundle: true, write: false, format: 'iife'
+}).outputFiles[0].text;
 
 function createTestEnvironment(initialLocalStorage = {}, { manualConfirm = false, matchMedia = null, sharedStorage = null } = {}) {
     if (!JSDOM) {
@@ -38,7 +41,7 @@ function createTestEnvironment(initialLocalStorage = {}, { manualConfirm = false
     };
 
     const cleanHtmlContent = htmlContent
-        .replace('<script src="app.js"></script>', '')
+        .replace('<script type="module" src="app.js"></script>', '')
         .replace('<link rel="stylesheet" href="style.css">', '');
 
     // Instantiate JSDOM
