@@ -197,3 +197,58 @@ test('a deleted list cannot be resurrected by a stale save', async ({page,contex
     await other.keyboard.press('Escape');
     await expect(other.locator('.game-card')).toHaveCount(1);
 });
+
+test('undo, redo, title grouping and native input shortcuts', async ({page}) => {
+    const undo = page.locator('#btn-undo');
+    const redo = page.locator('#btn-redo');
+    await expect(undo).toBeDisabled();
+    await expect(redo).toBeDisabled();
+    await add(page);
+    await dragToS(page);
+    await undo.click();
+    await expect(page.locator('#unassigned-pool .game-card')).toHaveCount(1);
+    await page.keyboard.press('Control+y');
+    await expect(page.locator('.tier-row .game-card')).toHaveCount(1);
+    await page.locator('#list-title').fill('Top');
+    await page.locator('#list-title').pressSequentially(' 100');
+    await page.locator('#board-search').fill('Game');
+    await page.keyboard.press('Control+z');
+    await expect(page.locator('#list-title')).toHaveValue('Top 100');
+    await undo.click();
+    await expect(page.locator('#list-title')).toHaveValue('My Ultimate Gaming Tier List');
+    await page.keyboard.press('Control+Shift+z');
+    await expect(page.locator('#list-title')).toHaveValue('Top 100');
+    await page.keyboard.press('Control+z');
+    await page.click('#btn-add-tier');
+    await expect(redo).toBeDisabled();
+    await undo.click();
+    await page.reload();
+    await expect(page.locator('.tier-row')).toHaveCount(5);
+    await expect(undo).toBeDisabled();
+});
+
+test('mobile undo and redo stay available with panels closed', async ({page}) => {
+    await add(page);
+    await page.setViewportSize({width:360,height:800});
+    await page.click('#btn-undo');
+    await expect(page.locator('.game-card')).toHaveCount(0);
+    await page.click('#btn-redo');
+    await expect(page.locator('.game-card')).toHaveCount(1);
+});
+
+test('previous drafts can be opened as a separate board after closing tabs', async ({page,context}) => {
+    await add(page,'111');
+    const other = await context.newPage();
+    await other.goto('/');
+    await add(other,'222');
+    await page.close();
+    await other.close();
+    const reopened = await context.newPage();
+    await reopened.goto('/');
+    await expect(reopened.locator('.game-card')).toHaveCount(2);
+    await reopened.click('#tab-button-library');
+    await reopened.click('#other-drafts summary');
+    await reopened.locator('#other-drafts li').last().getByText('Open copy').click();
+    await expect(reopened.locator('.game-card')).toHaveCount(1);
+    await expect(reopened.locator('#btn-undo')).toBeDisabled();
+});

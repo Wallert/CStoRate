@@ -1,6 +1,7 @@
 import { LEGACY_LIBRARY, DRAFT_PREFIX, LIST_PREFIX } from './js/config.js';
 import { defaultBoard } from './js/core/defaults.js';
 import { steam } from './js/services/steam.js';
+import { historyControls } from './js/core/history.js';
 import { storage } from './js/core/storage.js';
 import { state } from './js/core/state.js';
 import { board } from './js/features/board.js';
@@ -55,6 +56,7 @@ class TierListApp {
                 }
             });
             this.bindEvents();
+            this.bindHistory();
             document.getElementById('btn-restore-board')?.addEventListener('click', () => this.restorePreviousBoard());
             this.updateRecoveryButton();
             window.addEventListener('pagehide', () => { if (this.isDirty) this.saveAutoSave(); });
@@ -107,7 +109,7 @@ class TierListApp {
 
 // Feature methods share a single controller per editor instance.
 Object.assign(TierListApp.prototype,
-    steam, storage, state, board, cards, gestures, tiers,
+    historyControls, steam, storage, state, board, cards, gestures, tiers,
     library, sharing, portable, validation, search, dialogs, controls
 );
 

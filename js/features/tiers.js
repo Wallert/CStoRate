@@ -6,6 +6,7 @@ export const tiers = {
         const destIndex = index + direction;
         if (destIndex < 0 || destIndex >= this.state.tiers.length) return;
 
+        this.recordEdit();
         // Swap tier positions
         const temp = this.state.tiers[index];
         this.state.tiers[index] = this.state.tiers[destIndex];
@@ -28,6 +29,7 @@ export const tiers = {
             color: "#6272a4",
             games: []
         };
+        this.recordEdit();
         this.state.tiers.push(newTier);
         this.renderBoard();
         this.markDirty();
@@ -41,6 +43,7 @@ export const tiers = {
 
         const tier = this.state.tiers[tierIndex];
 
+        this.recordEdit();
         // Move all placed games back into the pool
         if (tier.games.length > 0) {
             this.state.pool.push(...tier.games);
@@ -92,6 +95,7 @@ export const tiers = {
             return;
         }
 
+        if (tier.label !== label.slice(0, 30) || tier.color !== color) this.recordEdit();
         tier.label = label.slice(0, 30);
         tier.color = color;
 

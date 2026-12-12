@@ -72,6 +72,7 @@ export const library = {
         catch (error) { this.showToast('Cannot save this board: ' + error.message, 'error'); return; }
         const list = { ...config, id: listId, revision, lastEdited: new Date().toLocaleString() };
         if (!this.writeLibraryList(listId, list)) return;
+        if (asCopy) this.clearHistory();
         this.state.id = listId;
         this.baseRevision = revision;
         this.state.listTitle = config.title;

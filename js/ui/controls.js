@@ -163,6 +163,7 @@ export const controls = {
         // List Title sync
         if (this.dom.listTitleInput) {
             this.dom.listTitleInput.addEventListener('input', (e) => {
+                if (this.state.listTitle !== e.target.value) this.recordEdit('title');
                 this.state.listTitle = e.target.value;
                 this.markDirty();
                 if (this.dom.boardTitleDisplay) {

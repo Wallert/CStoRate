@@ -185,6 +185,14 @@
                                 <div id="board-search-results" class="board-search-results" aria-label="Games in this list" hidden></div>
                             </div>
                             <div class="board-toolbar-footer">
+                                <div class="history-controls" role="group" aria-label="Edit history">
+                                    <button type="button" class="btn btn-outline" id="btn-undo" aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl/⌘ Z)" disabled>
+                                        <i data-lucide="undo-2"></i> Undo
+                                    </button>
+                                    <button type="button" class="btn btn-outline" id="btn-redo" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" title="Redo (Ctrl Y or Ctrl/⌘ Shift Z)" disabled>
+                                        <i data-lucide="redo-2"></i> Redo
+                                    </button>
+                                </div>
                                 <p class="save-status" id="save-status" role="status" aria-live="polite" aria-atomic="true">Autosave in this browser</p>
                                 <p class="touch-hint">Tap to move · Hold to drag</p>
                             </div>

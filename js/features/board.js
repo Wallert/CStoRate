@@ -158,6 +158,7 @@ export const board = {
 
         const cleanName = String(name || `Steam App #${stringId}`).trim().slice(0, 200);
         const newGame = { id: stringId, name: cleanName, image: cleanImage, source: "steam" };
+        this.recordEdit();
         this.state.pool.push(newGame);
         this.renderPool();
         this.saveAutoSave();
@@ -173,6 +174,11 @@ export const board = {
         if (index < 0 || String(targetGameId) === String(gameId)) return false;
         if (targetGameId && !destination.some(g => String(g.id) === String(targetGameId))) return false;
         if (source === destination && !targetGameId && index === source.length - 1) return false;
+        if (source === destination && targetGameId) {
+            const targetIndex = source.findIndex(g => String(g.id) === String(targetGameId));
+            if (index === targetIndex + (insertAfter ? 1 : -1)) return false;
+        }
+        this.recordEdit();
         const game = source.splice(index, 1)[0];
         let destinationIndex = targetGameId ? destination.findIndex(g => String(g.id) === String(targetGameId)) : destination.length;
         if (targetGameId && insertAfter) destinationIndex++;
@@ -195,6 +201,9 @@ export const board = {
 
     deleteGame(gameId, sourceId) {
         const stringId = String(gameId);
+        const games = sourceId === 'pool' ? this.state.pool : this.state.tiers.find(t => t.id === sourceId)?.games;
+        if (!games?.some(game => String(game.id) === stringId)) return;
+        this.recordEdit();
         if (sourceId === 'pool') {
             this.state.pool = this.state.pool.filter(g => String(g.id) !== stringId);
         } else {

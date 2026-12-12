@@ -167,7 +167,7 @@
 :where(button, a, input, .game-card):focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
 input { caret-color: var(--neon-cyan); }
 input::placeholder { color: var(--text-muted); opacity: 1; }
-.board-toolbar-footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 12px; }
+.board-toolbar-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 12px; }
 .save-status { min-width: 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.5; overflow-wrap: anywhere; }
 .touch-hint { display: none; color: var(--text-muted); font-size: 0.875rem; line-height: 1.5; }
 .save-status.save-error { color: #ff9bb0; }

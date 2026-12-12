@@ -24,6 +24,7 @@ export const state = {
     },
 
     applyBoard(config, id = null, revision = 0) {
+        this.clearHistory();
         this.baseRevision = revision;
         this.cancelPendingWork();
         if (this.activeModal) this.closeModal(this.activeModal);
@@ -33,8 +34,12 @@ export const state = {
         this.state.pool = config.pool;
         this.state.cardStyle = config.cardStyle;
         this.state.cardSize = config.cardSize;
-        this.dom.listTitleInput.value = config.title;
-        this.dom.boardTitleDisplay.textContent = config.title.toUpperCase();
+        this.renderActiveBoard();
+    },
+
+    renderActiveBoard() {
+        this.dom.listTitleInput.value = this.state.listTitle;
+        this.dom.boardTitleDisplay.textContent = this.state.listTitle.toUpperCase();
         this.updateToggleButtonsActiveState();
         this.applyCardStyleClasses();
         this.applyCardSizeClasses();
@@ -68,6 +73,7 @@ export const state = {
             "Clear Tiers",
             "Are you sure you want to move all games from tier rows back into the unassigned pool?",
             () => {
+                if (this.state.tiers.some(tier => tier.games.length)) this.recordEdit();
                 let movedCount = 0;
                 this.state.tiers.forEach(tier => {
                     if (tier.games && tier.games.length > 0) {
@@ -81,7 +87,7 @@ export const state = {
                 this.renderPool();
                 this.markDirty();
                 this.saveAutoSave();
-                this.showToast(`Moved ${movedCount} game${movedCount !== 1 ? 's' : ''} to pool`, "success");
+                this.showToast(`Board reset complete. Moved ${movedCount} game${movedCount !== 1 ? 's' : ''} to pool`, "success");
             },
             "Clear Tiers",
             false
@@ -94,20 +100,11 @@ export const state = {
             "Are you sure you want to completely wipe the board, pool, and reset all tiers to default?",
             () => {
                 if (!this.preservePreviousBoard()) return;
+                this.recordEdit('reset');
                 this.cancelPendingWork();
                 Object.assign(this.state, defaultBoard());
                 this.baseRevision = 0;
-                this.dom.listTitleInput.value = this.state.listTitle;
-                this.dom.boardTitleDisplay.textContent = this.state.listTitle.toUpperCase();
-
-                this.updateToggleButtonsActiveState();
-                this.applyCardStyleClasses();
-                this.applyCardSizeClasses();
-
-                this.renderBoard();
-                this.renderPool();
-                this.markDirty();
-                this.saveAutoSave();
+                this.renderActiveBoard();
                 this.showToast("Tier list completely reset to default state", "success");
             },
             "Reset All",
@@ -116,26 +113,6 @@ export const state = {
     },
 
     resetBoard() {
-        this.showConfirmModal(
-            "Reset Board",
-            "Are you sure you want to reset the board? This will return all tier list games to the pool.",
-            () => {
-                this.state.id = null; // Reset active list session ID
-                this.state.tiers.forEach(tier => {
-                    if (tier.games.length > 0) {
-                        this.state.pool.push(...tier.games);
-                    }
-                    tier.games = [];
-                });
-
-                this.renderBoard();
-                this.renderPool();
-                this.markDirty();
-                this.saveAutoSave();
-                this.showToast("Board reset complete", "success");
-            },
-            "Reset Board",
-            false
-        );
+        this.clearTiers();
     }
 };

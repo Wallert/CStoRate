@@ -20,6 +20,7 @@ for (const asset of [
     'css/toolbar.css',
     'css/responsive.css',
     'js/config.js',
+    'js/core/history.js',
     'js/core/validation.js',
     'js/core/defaults.js',
     'js/services/steam.js',

@@ -118,3 +118,10 @@
     background: var(--neon-purple);
     box-shadow: 0 0 10px rgba(189, 147, 249, 0.3);
 }
+
+.history-controls { display: flex; gap: 6px; }
+.history-controls .btn { min-height: 40px; padding: 0.45rem 0.75rem; }
+.history-controls .btn:disabled { cursor: default; opacity: 0.55; box-shadow: none; transform: none; }
+@media (max-width: 768px) {
+    .history-controls .btn { min-height: 44px; }
+}

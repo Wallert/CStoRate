@@ -2,6 +2,7 @@
  * CStoRate - Master E2E Automated Test Runner
  */
 
+const { runEditorTests } = require('./editor_tests');
 const { runTier1Tests } = require('./tier1_feature_tests');
 const { runTier2Tests } = require('./tier2_boundary_tests');
 const { runTier3Tests } = require('./tier3_cross_feature_tests');
@@ -70,7 +71,7 @@ class TestReporter {
         console.log(`\n==================================================`);
         console.log(`E2E TEST RUNNER SUMMARY RESULTS`);
         console.log(`==================================================`);
-        console.log(`Total Suites: 9`);
+        console.log(`Total Suites: 10`);
         console.log(`Total Tests:  ${this.totalTests}`);
         console.log(`Passed:       ${this.passed}`);
         console.log(`Failed:       ${this.failed}`);
@@ -107,6 +108,7 @@ async function main() {
         await runAuditRegressionTests(reporter);
         await runSearchRegressionTests(reporter);
         await runMobileUiRegressionTests(reporter);
+        await runEditorTests(reporter);
     } catch (err) {
         console.error("Critical test execution failure:", err);
         process.exit(1);
