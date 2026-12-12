@@ -9,7 +9,9 @@
     "test:core": "node tests/run_tests.js",
     "test:stress": "node tests/tier5_stress_tests.js",
     "test:server": "node tests/dev_server_tests.js",
-    "check": "node --check app.js && node --check scripts/dev-server.js && npm test"
+    "check": "node --check app.js && node --check scripts/dev-server.js && npm test",
+    "test:browser": "playwright test",
+    "test:headed": "playwright test --headed"
   },
   "engines": {
     "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
@@ -24,6 +26,9 @@
   "author": "Vitalii",
   "license": "MIT",
   "devDependencies": {
-    "jsdom": "^29.1.1"
+    "@playwright/test": "^1.66.0",
+    "html2canvas": "1.4.1",
+    "jsdom": "^29.1.1",
+    "lucide": "1.34.0"
   }
 }
