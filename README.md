@@ -2,7 +2,7 @@
 
 Rank your Steam games, save multiple tier lists in your browser, and share a link or export your board as a PNG.
 
-**[Open tier list maker](https://wallert.github.io/CStoRate/)**
+<a href="https://wallert.github.io/CStoRate/"><img src="docs/try-cstorate.svg" width="148" height="39" align="absmiddle" alt="Try CStoRate now"></a> &nbsp; **[Open&nbsp;tier&nbsp;list&nbsp;maker](https://wallert.github.io/CStoRate/)**
 
 ![A completed board with Portal 2, Elden Ring and Baldur’s Gate 3 in tier S and five more games ranked in tiers A and B.](docs/tier-list-preview.png)
 
